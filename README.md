@@ -1,22 +1,26 @@
 # Gumbi Taxi's Zimbabwe
 
-Responsive public landing page for the Gumbi Taxi's booking platform.
+Mobile-first, multi-page public website prototype for Gumbi Taxi's Zimbabwe.
 
-## Files
-- `index.html` — page structure and content
-- `styles.css` — responsive styling and theme
-- `script.js` — mobile navigation and prototype form behaviour
+## Pages
+- `index.html` — home and overview
+- `services.html` — city, airport and long-distance services
+- `about.html` — business introduction
+- `destinations.html` — routes and fares placeholder
+- `reviews.html` — honest empty-state for future verified reviews
+- `journal.html` — owner stories and travel updates
+- `contact.html` — contact details placeholder
+- `booking.html` — ride request interface
 
-## Preview locally
-Open `index.html` in a browser, or serve the repository with VS Code Live Server.
+## Interaction
+- Button press states, gradient colour transitions and tap ripple feedback
+- Scroll reveal animations using IntersectionObserver
+- Animated mobile navigation and active-page navigation styles
+- Accessible FAQ-ready accordion behaviour
+- Reduced-motion support and responsive mobile layouts
 
-## Current scope
-The public landing page includes the hero, booking request interface, services, about, destinations, reviews, owner journal and contact call-to-action. It is responsive for mobile and desktop.
+## Current implementation status
+This is a front-end prototype. Booking data is not stored or sent to the owner. Payments, authentication, owner dashboard, route/fare management, reviews submission and notifications are not connected. Owner contact details, fares, biography and customer reviews are intentionally not invented.
 
-## Important implementation status
-The booking form is currently a front-end prototype. It does not persist bookings, notify the owner, process payments, or confirm rides. Those features will be connected in later development stages using a secure backend and database.
-
-No real owner contact details, route prices, verified reviews or personal biography have been invented. These should be added after the business owner supplies them.
-
-## Planned deployment
-Cloudflare Workers with Static Assets. Deployment configuration and backend functionality will be added in a later stage.
+## Preview
+Open `index.html` locally or deploy the repository as static assets on Cloudflare.
