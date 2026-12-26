@@ -1,30 +1,19 @@
 # Gumbi Taxi's — Harare
 
-A responsive, static taxi-booking website for Gumbi Taxi's.
+Live website: https://gumbi-taxi-zw.pages.dev
 
-## Project structure
+Repository: https://github.com/ShelemiahDavid/Gumbi_Taxi
 
-- `index.html` — complete website, styles, animations and booking interaction.
+## Website source
+The complete single-file website is stored in `site.html.gz.b64` as gzip-compressed Base64 to preserve the original 40 KB HTML source through the repository upload workflow.
 
-## Run locally
+To restore the editable website source locally:
 
-Open `index.html` in a browser. No build step or package installation is required.
+```bash
+base64 -d site.html.gz.b64 | gzip -d > index.html
+```
 
-## Booking flow
+The deployed Cloudflare Pages site was uploaded directly from this source. The current Pages project is a Direct Upload project; pushing to GitHub does not automatically redeploy it. After editing the restored `index.html`, redeploy the site through Cloudflare Pages or ask me to publish the updated version.
 
-The booking form opens WhatsApp at `+263 77 374 3577` with the rider's trip details pre-filled. The driver must reply to confirm the booking; submitting the form does not create a confirmed reservation or store customer data on a server.
-
-## Deploy with Cloudflare Pages
-
-Connect the GitHub repository `ShelemiahDavid/Gumbi_Taxi` to Cloudflare Pages:
-
-- Production branch: `main`
-- Build command: leave blank
-- Build output directory: `/` (repository root)
-- Entry file: `index.html`
-
-No environment variables are required for this static version.
-
-## Before going live
-
-Confirm all business details with the owner, especially fare estimates, journey times, testimonials and review permissions, driver biography, service availability and contact number. The current content carries over details supplied in the Claude design and has not been independently verified.
+## Booking
+The booking form opens WhatsApp with the pickup, destination, date and time prefilled. The contact number configured in the site is +263 77 374 3577.
