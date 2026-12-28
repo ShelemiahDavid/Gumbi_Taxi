@@ -76,3 +76,16 @@ nav a:not(.nav-cta):hover::after,nav a[aria-current=page]:not(.nav-cta)::after{r
 .service-body h3,.content-card h2,.content-card h3{font-size:16px;line-height:1.35}
 .service-body p,.review-box p,.journey-dialog-copy p{font-size:10.5px;line-height:1.75}
 @media(max-width:680px){.page-content h2,.section-title h2,.intro h2,.about h2,.reviews h2,.journal h2,.tour-intro h2,.tour-plan h2,.guide-grid h2,.tour-end h2{font-size:29px;letter-spacing:-.7px}.page-content p,.intro>p:not(.eyebrow),.about-grid>div:last-child>p:not(.eyebrow),.section-title>p,.journal-grid>div:last-child>p,.reviews-grid>div:first-child>p:not(.eyebrow),.content-card p,.content-note,.tour-intro-grid>div:last-child>p,.tour-plan-grid>div>p:not(.eyebrow),.guide-grid p:not(.eyebrow){font-size:10.5px;line-height:1.75}.service-body h3,.content-card h2,.content-card h3{font-size:15px}}
+
+
+/* Compact homepage imagery */
+.journey-photo{height:155px}
+.journey-card{width:220px;flex-basis:220px}
+.tour-promo-inner>img{height:275px;max-height:275px}
+.about-image{height:320px}
+@media(max-width:680px){
+  .journey-photo{height:135px}
+  .journey-card{width:190px;flex-basis:190px}
+  .tour-promo-inner>img{height:185px;max-height:185px}
+  .about-image{height:245px}
+}
