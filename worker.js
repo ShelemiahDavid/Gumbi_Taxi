@@ -4,11 +4,11 @@ const phone = "263773743577";
 const b64 = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 async function sign(value, secret) { const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), {name:"HMAC",hash:"SHA-256"}, false, ["sign"]); return b64(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(value))); }
 async function authorized(request, env) {
-  if (!env.ADMIN_PASSWORD) return false;
+  if (!env.ADMIN_ACCESS_KEY) return false;
   const token = (request.headers.get("authorization") || "").replace(/^Bearer\s+/i,"");
   const [payload, signature] = token.split(".");
   if (!payload || !signature) return false;
-  try { const expected = await sign(payload, env.ADMIN_PASSWORD); if (expected !== signature) return false; const data = JSON.parse(atob(payload.replace(/-/g,"+").replace(/_/g,"/"))); return data.exp > Date.now(); } catch { return false; }
+  try { const expected = await sign(payload, env.ADMIN_ACCESS_KEY); if (expected !== signature) return false; const data = JSON.parse(atob(payload.replace(/-/g,"+").replace(/_/g,"/"))); return data.exp > Date.now(); } catch { return false; }
 }
 function clean(v, max=500) { return String(v ?? "").trim().slice(0,max); }
 function code() { return "GT-" + Date.now().toString(36).toUpperCase() + "-" + crypto.randomUUID().slice(0,4).toUpperCase(); }
@@ -27,12 +27,12 @@ export default {
     await env.DB.prepare("INSERT INTO parcel_requests (tracking_code,sender_name,sender_phone,pickup_location,delivery_location,recipient_name,recipient_phone,parcel_description,preferred_date,preferred_time,notes) VALUES (?,?,?,?,?,?,?,?,?,?,?)").bind(tracking,fields.sender_name,fields.sender_phone,fields.pickup_location,fields.delivery_location,fields.recipient_name,fields.recipient_phone,fields.parcel_description,fields.preferred_date,fields.preferred_time,fields.notes).run();
     return json({ok:true,tracking_code:tracking,whatsapp:phone},201);
    }
-   if (url.pathname === "/api/admin/login" && request.method === "POST") {
-    if (!env.ADMIN_PASSWORD) return json({error:"Admin password has not been configured yet."},503);
+   if (url.pathname === "/api/admin/access" && request.method === "POST") {
+    if (!env.ADMIN_ACCESS_KEY) return json({error:"Private admin access is not configured."},503);
     const body=await request.json();
-    if (clean(body.password,200) !== env.ADMIN_PASSWORD) return json({error:"Incorrect password."},401);
+    if (typeof body.key !== "string" || body.key.length < 40 || body.key !== env.ADMIN_ACCESS_KEY) return json({error:"This private access link is invalid or has been replaced."},401);
     const payload=btoa(JSON.stringify({exp:Date.now()+8*60*60*1000}));
-    return json({ok:true,token:payload+"."+await sign(payload,env.ADMIN_PASSWORD)});
+    return json({ok:true,token:payload+"."+await sign(payload,env.ADMIN_ACCESS_KEY)});
    }
    if (url.pathname.startsWith("/api/admin/")) {
     if (!await authorized(request,env)) return json({error:"Please sign in to the owner dashboard."},401);
