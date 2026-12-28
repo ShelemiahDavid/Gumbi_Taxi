@@ -1,6 +1,6 @@
-# Gumbi Taxi's Zimbabwe
+# Sunshine Taxis Zimbabwe
 
-Mobile-first, multi-page public website prototype for Gumbi Taxi's Zimbabwe.
+Mobile-first, multi-page public website prototype for Sunshine Taxis Zimbabwe.
 
 ## Pages
 - `index.html` — home and overview
