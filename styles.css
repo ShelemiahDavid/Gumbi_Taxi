@@ -104,3 +104,11 @@ nav a:not(.nav-cta):hover::after,nav a[aria-current=page]:not(.nav-cta)::after{r
   .tour-promo-inner>img{border-radius:13px}
   .about-image{border-radius:13px}
 }
+
+/* Sub-page hero slideshow image layer */
+.page-hero,.parcel-hero{isolation:isolate}
+.page-hero-slides{position:absolute;inset:0;z-index:-1;background-position:center;background-size:cover;opacity:.48;transform:scale(1.025);transition:background-image 1s ease}
+.page-hero:before,.parcel-hero:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,#171615e8 0%,#171615a8 58%,#17161555 100%)}
+.parcel-hero{isolation:isolate}
+.parcel-hero .page-hero-slides{opacity:.42}
+.page-hero:after,.parcel-hero:after{z-index:0;pointer-events:none}
