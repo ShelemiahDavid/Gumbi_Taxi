@@ -68,3 +68,11 @@ nav a:not(.nav-cta):hover::after,nav a[aria-current=page]:not(.nav-cta)::after{r
 .tour-promo p:not(.eyebrow){max-width:440px;color:#d4ceca;font-size:12px;line-height:1.9;margin:0 0 24px}
 .tour-promo-inner>img{display:block;width:100%;height:340px;max-height:340px;object-fit:cover;object-position:center;border-radius:3px;box-shadow:0 18px 45px #0004}
 @media(max-width:680px){.tour-promo{padding:58px 0}.tour-promo-inner{grid-template-columns:1fr;gap:26px}.tour-promo-inner>img{height:220px;max-height:220px;width:100%;object-fit:cover}.combined-services{padding-top:35px}}
+
+
+/* Refined standard typography for content below hero sections */
+.page-content h2,.section-title h2,.intro h2,.about h2,.reviews h2,.journal h2,.tour-intro h2,.tour-plan h2,.guide-grid h2,.tour-end h2{font-size:clamp(29px,3.2vw,40px);letter-spacing:-1.2px;line-height:1.16}
+.page-content p,.intro>p:not(.eyebrow),.about-grid>div:last-child>p:not(.eyebrow),.section-title>p,.journal-grid>div:last-child>p,.reviews-grid>div:first-child>p:not(.eyebrow),.content-card p,.content-note,.tour-intro-grid>div:last-child>p,.tour-plan-grid>div>p:not(.eyebrow),.guide-grid p:not(.eyebrow){font-size:11px;line-height:1.8}
+.service-body h3,.content-card h2,.content-card h3{font-size:16px;line-height:1.35}
+.service-body p,.review-box p,.journey-dialog-copy p{font-size:10.5px;line-height:1.75}
+@media(max-width:680px){.page-content h2,.section-title h2,.intro h2,.about h2,.reviews h2,.journal h2,.tour-intro h2,.tour-plan h2,.guide-grid h2,.tour-end h2{font-size:29px;letter-spacing:-.7px}.page-content p,.intro>p:not(.eyebrow),.about-grid>div:last-child>p:not(.eyebrow),.section-title>p,.journal-grid>div:last-child>p,.reviews-grid>div:first-child>p:not(.eyebrow),.content-card p,.content-note,.tour-intro-grid>div:last-child>p,.tour-plan-grid>div>p:not(.eyebrow),.guide-grid p:not(.eyebrow){font-size:10.5px;line-height:1.75}.service-body h3,.content-card h2,.content-card h3{font-size:15px}}
