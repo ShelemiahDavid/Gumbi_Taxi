@@ -46,3 +46,5 @@
 .tour-steps h3{font-size:12px}.tour-steps p{font-size:9.5px;line-height:1.7}
 .destination-dialog-body>p,.destination-detail-grid p,.destination-detail-grid li{font-size:10.5px;line-height:1.75}
 @media(max-width:680px){.tour-intro h2,.tour-plan h2,.guide-grid h2,.tour-end h2{font-size:29px;letter-spacing:-.7px}.tour-intro-grid>div:last-child>p,.tour-plan-grid>div>p:not(.eyebrow),.guide-grid p:not(.eyebrow){font-size:10.5px;line-height:1.75}}
+
+.tour-hero{isolation:isolate}.tour-hero-bg{transition:background-image 1s ease;animation:zoom 1.2s both}
