@@ -10,14 +10,6 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page"
   },
-  "d1_databases": [
-    {
-      "binding": "REVIEWS_DB",
-      "database_name": "gumbi-taxi-reviews",
-      "database_id": "bac335fb-0eaf-4cd5-84b2-a4ce3c2ad752",
-      "migrations_dir": "migrations"
-    }
-  ],
   "observability": {
     "enabled": true,
     "traces": { "enabled": true }
