@@ -11,17 +11,11 @@ permissions:
 
 jobs:
   deploy:
-    name: Apply D1 migrations and deploy Worker
+    name: Deploy Worker and static assets
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
-
-      - name: Apply review database migrations
-        uses: cloudflare/wrangler-action@v4
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          command: d1 migrations apply REVIEWS_DB --remote
 
       - name: Deploy Worker and static assets
         uses: cloudflare/wrangler-action@v4
