@@ -29,3 +29,27 @@
 .destination-close{position:absolute;z-index:2;top:13px;right:13px;width:40px;height:40px;border:0;border-radius:50%;background:#fff;color:#292522;font-size:25px;cursor:pointer;box-shadow:0 3px 12px #0003}
 @keyframes destinationPop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:680px){.tour-card>img{height:205px;max-height:205px}.destination-dialog{max-height:88vh;border-radius:16px}.destination-dialog-image{height:205px}.destination-dialog-body{padding:22px 19px 25px}.destination-detail-grid{grid-template-columns:1fr;gap:14px}}
+
+
+/* Sunshine Tours — coordinated forest-green theme */
+.tour-promo,.guide-band{background:var(--forest-deep,#102d27)}
+.tour-promo h2 em,.tour-hero h1 em,.guide-grid h2 em,.tour-end h2 em{color:#b8d4bf}
+.tour-hero{background:#173f35}
+.tour-shade{background:linear-gradient(90deg,#10251fe8,#10251f8c 65%,#10251f35)}
+.tour-intro h2 em,.tour-plan h2 em{color:#397b5d}
+.tour-list,.tour-plan{background:#f7f8f4}
+.tour-filters button{border-color:#dfe7e0;color:#53665b}
+.tour-filters button.active,.tour-filters button:hover{background:#173f35;border-color:#173f35;color:#fff}
+.tour-card{border-color:#dfe7e0;box-shadow:0 12px 32px #173f350d}
+.tour-card:hover{box-shadow:0 20px 40px #173f3518}
+.tour-card small,.tour-form>small{color:#397b5d}
+.tour-card .tour-plan-link{color:#28745c}
+.tour-steps article{border-color:#dfe7e0}
+.tour-steps b{color:#397b5d}
+.guide-grid li:before{color:#b8d4bf}
+.tour-note,.destination-dialog-note{background:#edf4ee;border-left-color:#6f9d7e;color:#526b5a}
+.tour-form{border-color:#dfe7e0}
+.tour-result{background:#edf4ee;border-left-color:#6f9d7e}
+.destination-dialog{color:#1d2924}
+.destination-dialog-body>small{color:#397b5d}
+.destination-close{color:#173f35}
