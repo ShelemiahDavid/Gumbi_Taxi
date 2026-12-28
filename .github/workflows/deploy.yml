@@ -1,4 +1,4 @@
-name: Deploy Gumbi Taxi to Cloudflare
+name: Deploy Sunshine Taxi's to Cloudflare
 
 on:
   push:
