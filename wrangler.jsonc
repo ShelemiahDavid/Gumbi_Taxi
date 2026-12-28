@@ -5,7 +5,7 @@
   "account_id": "69d9633478d4dc2c89f6585ebe0f767f",
   "compatibility_date": "2026-12-26",
   "workers_dev": true,
-  "assets": { "directory": ".", "binding": "ASSETS", "not_found_handling": "404-page", "exclude": ["node_modules/**", ".git/**", ".github/**"] },
+  "assets": { "directory": ".", "binding": "ASSETS", "not_found_handling": "404-page" },
   "d1_databases": [{ "binding": "DB", "database_name": "gumbi-taxi-operations", "database_id": "b93a72b0-74da-42c6-9452-67df3f92b43e" }],
   "observability": { "enabled": true, "traces": { "enabled": true } }
 }
