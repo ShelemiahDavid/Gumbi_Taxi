@@ -38,3 +38,11 @@
 .tour-card h3{font-size:16px}
 @media(max-width:900px){.tour-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.tour-card>img{height:135px;max-height:135px}.tour-card>div{padding:12px}.tour-card h3{font-size:14px}}
 @media(max-width:680px){.tour-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.tour-card>img{height:92px;max-height:92px}.tour-card>div{padding:8px}.tour-card h3{font-size:10px;line-height:1.3;margin:6px 0}.tour-card p{font-size:8px;line-height:1.5;min-height:0;margin:6px 0 9px}.tour-card small{font-size:7px;letter-spacing:.7px}.tour-card a,.tour-plan-link{font-size:8px}.tour-card{border-radius:11px}.tour-card>img{border-radius:11px 11px 0 0}}
+
+
+/* Standardise typography below the Tours hero */
+.tour-intro h2,.tour-plan h2,.guide-grid h2,.tour-end h2{font-size:clamp(29px,3.2vw,40px);letter-spacing:-1.2px;line-height:1.16}
+.tour-intro-grid>div:last-child>p,.tour-plan-grid>div>p:not(.eyebrow),.guide-grid p:not(.eyebrow){font-size:11px;line-height:1.8}
+.tour-steps h3{font-size:12px}.tour-steps p{font-size:9.5px;line-height:1.7}
+.destination-dialog-body>p,.destination-detail-grid p,.destination-detail-grid li{font-size:10.5px;line-height:1.75}
+@media(max-width:680px){.tour-intro h2,.tour-plan h2,.guide-grid h2,.tour-end h2{font-size:29px;letter-spacing:-.7px}.tour-intro-grid>div:last-child>p,.tour-plan-grid>div>p:not(.eyebrow),.guide-grid p:not(.eyebrow){font-size:10.5px;line-height:1.75}}
