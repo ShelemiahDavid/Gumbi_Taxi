@@ -1,11 +1,25 @@
 {
   "$schema": "https://developers.cloudflare.com/workers/wrangler/config-schema.json",
   "name": "gumbi-taxi",
+  "main": "worker.js",
   "account_id": "69d9633478d4dc2c89f6585ebe0f767f",
   "compatibility_date": "2026-12-26",
   "workers_dev": true,
   "assets": {
     "directory": ".",
+    "binding": "ASSETS",
     "not_found_handling": "404-page"
+  },
+  "d1_databases": [
+    {
+      "binding": "REVIEWS_DB",
+      "database_name": "gumbi-taxi-reviews",
+      "database_id": "bac335fb-0eaf-4cd5-84b2-a4ce3c2ad752",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "traces": { "enabled": true }
   }
 }
