@@ -17,6 +17,11 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v6
 
+      - name: Install Wrangler outside the public asset directory
+        run: |
+          npm install --prefix /tmp/wrangler wrangler@4
+          echo "/tmp/wrangler/node_modules/.bin" >> "$GITHUB_PATH"
+
       - name: Deploy Worker and static assets
         uses: cloudflare/wrangler-action@v4
         with:
