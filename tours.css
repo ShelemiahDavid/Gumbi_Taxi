@@ -3,3 +3,29 @@
 @media(max-width:900px){.tour-grid{grid-template-columns:repeat(2,1fr)}.tour-steps{grid-template-columns:repeat(2,1fr)}.tour-intro-grid,.tour-plan-grid,.guide-grid{gap:35px}}
 @media(max-width:680px){.tour-promo{padding:60px 0}.tour-promo-inner,.tour-intro-grid,.tour-plan-grid,.guide-grid{grid-template-columns:1fr;gap:24px}.tour-promo img{height:220px}.tour-hero{min-height:570px}.tour-hero-copy{padding:70px 0}.tour-hero h1{font-size:42px}.tour-grid{grid-template-columns:1fr}.tour-card>img{height:215px}.tour-card p{min-height:0}.tour-steps{grid-template-columns:1fr 1fr;gap:10px}.tour-steps article{padding:17px 14px}.guide-grid>img{height:240px;order:2}.guide-grid>div{order:1}.tour-form{padding:21px 16px}.tour-row{grid-template-columns:1fr;gap:0}.tour-intro h2,.tour-plan h2{font-size:40px}}
 @media(prefers-reduced-motion:reduce){.tour-card{transition:none}}
+
+/* Rounded destination cards and contained image areas */
+.tour-card{border-radius:16px;cursor:pointer}
+.tour-card>img{width:100%;height:220px;max-height:220px;object-fit:cover;object-position:center;display:block;border-radius:16px 16px 0 0}
+.tour-card>div{position:relative;background:#fff;padding:19px 20px 22px}
+.tour-card p{min-height:55px;margin:9px 0 14px}
+.tour-plan-link{padding:0;border:0;background:none;color:#d47e3a;font:800 9px "DM Sans",sans-serif;cursor:pointer}
+.tour-plan-link:hover{text-decoration:underline}
+.tour-card:focus-visible{outline:3px solid #ef9a45;outline-offset:4px}
+.destination-dialog{width:min(860px,calc(100% - 24px));max-width:none;max-height:90vh;padding:0;border:0;border-radius:20px;overflow:auto;background:#fff;color:#282522;box-shadow:0 28px 90px #0007}
+.destination-dialog[open]{animation:destinationPop .28s cubic-bezier(.2,.8,.2,1) both}
+.destination-dialog::backdrop{background:#151311b8;backdrop-filter:blur(5px)}
+.destination-dialog-image{height:300px;overflow:hidden;background:#312b26}
+.destination-dialog-image img{width:100%;height:100%;display:block;object-fit:cover;object-position:center}
+.destination-dialog-body{padding:30px 36px 36px}
+.destination-dialog-body>small{font:800 9px Montserrat;letter-spacing:1.5px;color:#d88943}
+.destination-dialog-body h2{font:900 clamp(28px,4vw,42px)/1.1 Montserrat;margin:10px 0}
+.destination-dialog-body>p{font-size:12px;line-height:1.85;color:#716a64}
+.destination-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin:22px 0}
+.destination-detail-grid h3{font:800 14px Montserrat;margin:0 0 9px}
+.destination-detail-grid p,.destination-detail-grid li{font-size:11px;line-height:1.8;color:#756d66}
+.destination-detail-grid ul{padding-left:18px;margin:0}
+.destination-dialog-note{padding:13px 16px;background:#fff7ef;border-radius:12px;font-size:10px!important}
+.destination-close{position:absolute;z-index:2;top:13px;right:13px;width:40px;height:40px;border:0;border-radius:50%;background:#fff;color:#292522;font-size:25px;cursor:pointer;box-shadow:0 3px 12px #0003}
+@keyframes destinationPop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:680px){.tour-card>img{height:205px;max-height:205px}.destination-dialog{max-height:88vh;border-radius:16px}.destination-dialog-image{height:205px}.destination-dialog-body{padding:22px 19px 25px}.destination-detail-grid{grid-template-columns:1fr;gap:14px}}
