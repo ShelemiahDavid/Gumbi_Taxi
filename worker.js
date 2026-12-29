@@ -35,7 +35,7 @@ export default {
     return json({ok:true,token:payload+"."+await sign(payload,env.ADMIN_ACCESS_KEY)});
    }
    if (url.pathname.startsWith("/api/admin/")) {
-    if (!await authorized(request,env)) return json({error:"Please sign in to the owner dashboard."},401);
+    if (!await authorized(request,env)) return json({error:"Your private admin session has expired. Reopen the owner's private link."},401);
     if (url.pathname === "/api/admin/parcels" && request.method === "GET") {
       const status=clean(url.searchParams.get("status"),20);
       const q=clean(url.searchParams.get("q"),100);
