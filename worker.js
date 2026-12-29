@@ -27,6 +27,13 @@ export default {
     await env.DB.prepare("INSERT INTO parcel_requests (tracking_code,sender_name,sender_phone,pickup_location,delivery_location,recipient_name,recipient_phone,parcel_description,preferred_date,preferred_time,notes) VALUES (?,?,?,?,?,?,?,?,?,?,?)").bind(tracking,fields.sender_name,fields.sender_phone,fields.pickup_location,fields.delivery_location,fields.recipient_name,fields.recipient_phone,fields.parcel_description,fields.preferred_date,fields.preferred_time,fields.notes).run();
     return json({ok:true,tracking_code:tracking,whatsapp:phone},201);
    }
+   if (url.pathname === "/api/admin/login" && request.method === "POST") {
+    if (!env.ADMIN_PASSWORD || !env.ADMIN_ACCESS_KEY) return json({error:"Admin login is not configured."},503);
+    const body=await request.json();
+    if (typeof body.password !== "string" || body.password !== env.ADMIN_PASSWORD) return json({error:"Incorrect password."},401);
+    const payload=btoa(JSON.stringify({exp:Date.now()+8*60*60*1000}));
+    return json({ok:true,token:payload+"."+await sign(payload,env.ADMIN_ACCESS_KEY)});
+   }
    if (url.pathname === "/api/admin/access" && request.method === "POST") {
     if (!env.ADMIN_ACCESS_KEY) return json({error:"Private admin access is not configured."},503);
     const body=await request.json();
